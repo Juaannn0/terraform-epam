@@ -84,20 +84,20 @@ resource "aws_elb" "classic_elb" {
   security_groups = [aws_security_group.web_sg.id]
 
   listener {
-    lb_port           = 80
-    lb_protocol       = "http"
-    instance_port     = 80
+    lb_port = 80
+    lb_protocol = "http"
+    instance_port = 80
     instance_protocol = "http"
   }
 
   instances = aws_instance.web[*].id
 
   health_check {
-    healthy_threshold   = 2
+    healthy_threshold = 2
     unhealthy_threshold = 2
-    timeout             = 3
-    interval            = 30
-    target              = "HTTP:80/"
+    timeout = 3
+    interval = 30
+    target = "HTTP:80/"
   }
 
   tags = {
